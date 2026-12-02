@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from validate_skills import parse_frontmatter  # noqa: E402
+from frontmatter import parse_frontmatter  # noqa: E402
 
 ITEM_RE = re.compile(r"^- \*\*(?P<id>[^*]+)\*\*\s*(?:\[(?P<status>[^\]]*)\])?(?P<rest>.*)$")
 ID_RES = {

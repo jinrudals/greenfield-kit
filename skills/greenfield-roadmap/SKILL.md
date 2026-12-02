@@ -45,4 +45,4 @@ it serves. Keep `status: draft` until explicit approval, then set
 - [ ] Every milestone has observable entry and exit criteria.
 - [ ] Exclusions each carry a reason.
 - [ ] Approval was explicit before `status: approved`.
-- [ ] `python3 ../../scripts/check_artifacts.py docs/greenfield` reports 0 problems (path relative to this skill's directory; run it against the project's artifacts).
+- [ ] `python3 ../using-greenfield/scripts/check_artifacts.py docs/greenfield` reports 0 problems (script path is relative to this skill's directory; run it against the project's artifacts).
