@@ -56,4 +56,4 @@ After approval, update the documents:
 - [ ] No item was deleted; removals carry `[dropped]` and a reason.
 - [ ] Superseded ADRs point to their replacement via `superseded_by`.
 - [ ] Every already-implemented affected part is classified keep, rework or discard.
-- [ ] `python3 ../../scripts/check_artifacts.py docs/greenfield` reports 0 problems (path relative to this skill's directory; run it against the project's artifacts).
+- [ ] `python3 ../using-greenfield/scripts/check_artifacts.py docs/greenfield` reports 0 problems (script path is relative to this skill's directory; run it against the project's artifacts).

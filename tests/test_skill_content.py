@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "skills/using-greenfield/scripts"))
 
 import check_artifacts  # noqa: E402
 VENDOR_TOOL_NAMES = ("AskUserQuestion", "ask_user", "TodoWrite")
@@ -51,8 +51,9 @@ class CheckerPathTest(unittest.TestCase):
         for d in sorted(p for p in SKILLS.iterdir() if p.is_dir()):
             text = (d / "SKILL.md").read_text(encoding="utf-8")
             with self.subTest(skill=d.name):
-                self.assertIn("../../scripts/check_artifacts.py", text)
-                self.assertTrue((d / "../../scripts/check_artifacts.py").resolve().is_file())
+                rel = "scripts/check_artifacts.py" if d.name == "using-greenfield" else "../using-greenfield/scripts/check_artifacts.py"
+                self.assertIn(rel, text)
+                self.assertTrue((d / rel).resolve().is_file())
 
 
 class StageSkillsTest(unittest.TestCase):

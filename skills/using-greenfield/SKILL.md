@@ -70,4 +70,4 @@ document refuses to proceed unless that document exists with
   document has the frontmatter and item format above.
 - [ ] Each stage asked one question at a time and read back stated vs assumed.
 - [ ] No stage advanced, and no document approved, without explicit approval.
-- [ ] `python3 ../../scripts/check_artifacts.py <your docs/greenfield>` reports 0 problems (path relative to this skill's directory; run it against the project's artifacts).
+- [ ] `python3 scripts/check_artifacts.py <your docs/greenfield>` reports 0 problems (script path is relative to this skill's directory; run it against the project's artifacts).

@@ -45,4 +45,4 @@ the user the next stage is `greenfield-roadmap`.
 - [ ] Non-goals section is filled in (or the user explicitly said none).
 - [ ] Stated and assumed points were separated and read back.
 - [ ] Approval was explicit before `status: approved`.
-- [ ] `python3 ../../scripts/check_artifacts.py docs/greenfield` reports 0 problems (path relative to this skill's directory; run it against the project's artifacts).
+- [ ] `python3 ../using-greenfield/scripts/check_artifacts.py docs/greenfield` reports 0 problems (script path is relative to this skill's directory; run it against the project's artifacts).

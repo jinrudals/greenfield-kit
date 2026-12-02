@@ -49,4 +49,4 @@ rework; tasks of a dropped roadmap item become `[dropped]` with a reason.
 - [ ] Dependencies reference existing task IDs and form no cycle (checked by `check_artifacts.py`).
 - [ ] Only the current milestone is detailed.
 - [ ] Approval was explicit before `status: approved`.
-- [ ] `python3 ../../scripts/check_artifacts.py docs/greenfield` reports 0 problems (path relative to this skill's directory; run it against the project's artifacts).
+- [ ] `python3 ../using-greenfield/scripts/check_artifacts.py docs/greenfield` reports 0 problems (script path is relative to this skill's directory; run it against the project's artifacts).
