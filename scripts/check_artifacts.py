@@ -19,7 +19,12 @@ ID_RES = {
 }
 ADR_RE = re.compile(r"^(ADR-\d{3})(?:-|$)")
 ANY_ID_RE = re.compile(r"\b(?:V-\d+|R-M\d+-\d+|T-M\d+-\d+|ADR-\d{3})\b")
-REF_RE = re.compile(r"\b(?:refs|deps):\s*([^;(]*)")
+REF_RE = re.compile(r"\b(refs|deps):\s*([^;(]*)")
+# kind -> (refs target pattern, deps target pattern); None = not constrained
+REF_TARGETS = {
+    "roadmap": (re.compile(r"^V-\d+$"), None),
+    "todo": (re.compile(r"^R-M\d+-\d+$"), re.compile(r"^T-M\d+-\d+$")),
+}
 STATUSES = {"pending", "in_progress", "done", "dropped"}
 
 
@@ -47,6 +52,7 @@ def check(root):
     items = {}  # id -> (rel, kind, status)
     adrs = {}  # ADR id -> fm
     pending_refs = []  # (rel, item id, status, ref id)
+    deps = {}  # todo item id -> [dep ids]
 
     for path in sorted(root.rglob("*.md")):
         rel = path.relative_to(root)
@@ -92,12 +98,22 @@ def check(root):
             if status == "dropped" and "(reason:" not in rest:
                 errors.append(f"{rels}: {item_id}: dropped item needs (reason: ...)")
             items[item_id] = (rels, kind, status)
+            has_refs = False
             for m in REF_RE.finditer(rest):
-                ids = ANY_ID_RE.findall(m.group(1))
+                label = m.group(1)
+                ids = ANY_ID_RE.findall(m.group(2))
                 if not ids:
-                    errors.append(f"{rels}: {item_id}: refs/deps has no valid ID")
+                    errors.append(f"{rels}: {item_id}: {label} has no valid ID")
+                has_refs = has_refs or (label == "refs" and bool(ids))
+                allowed = REF_TARGETS.get(kind, (None, None))[0 if label == "refs" else 1]
                 for ref in ids:
+                    if allowed is not None and not allowed.match(ref):
+                        errors.append(f"{rels}: {item_id}: {label} {ref} has the wrong kind of ID")
                     pending_refs.append((rels, kind, item_id, status, ref))
+                    if label == "deps":
+                        deps.setdefault(item_id, []).append(ref)
+            if kind in REF_TARGETS and status != "dropped" and not has_refs:
+                errors.append(f"{rels}: {item_id}: missing refs")
 
     known = set(items) | set(adrs)
     for rels, kind, item_id, status, ref in pending_refs:
@@ -133,6 +149,16 @@ def check(root):
                 break
             seen.add(cur)
             cur = adrs[cur][1].get("superseded_by", "")
+    for start in deps:
+        stack, seen = list(deps[start]), set()
+        while stack:
+            cur = stack.pop()
+            if cur == start:
+                errors.append(f"{items[start][0]}: {start} is part of a dependency cycle")
+                break
+            if cur not in seen:
+                seen.add(cur)
+                stack.extend(deps.get(cur, []))
     return list(dict.fromkeys(errors))
 
 

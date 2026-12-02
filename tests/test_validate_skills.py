@@ -47,7 +47,7 @@ class ValidateSkillsTest(unittest.TestCase):
                 self.assertTrue(any("not allowed" in m or "lowercase" in m for _, m in errors), errors)
 
     def test_allowed_names_pass(self):
-        for name in ["using-greenfield", "greenfield-vision"]:
+        for name in ["using-greenfield", "greenfield-vision", "greenfield-mark-done"]:
             with self.subTest(name=name):
                 sub = self.root / name
                 sub.mkdir()

@@ -25,6 +25,6 @@ install `greenfield-kit` from it (the manifests live in `.claude-plugin/`).
 ## Checks
 
 ```
-python scripts/validate_skills.py
-python -m unittest discover -s tests
+python3 scripts/validate_skills.py
+python3 -m unittest discover -s tests
 ```

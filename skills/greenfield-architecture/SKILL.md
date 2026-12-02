@@ -48,4 +48,4 @@ Read the result back (stated vs assumed) and ask for corrections.
 - [ ] Each ADR cites the V-/R- items that drive it.
 - [ ] Later-milestone check is filled in.
 - [ ] Approval was explicit before `status: approved`.
-- [ ] `python scripts/check_artifacts.py docs/greenfield` reports 0 problems.
+- [ ] `python3 ../../scripts/check_artifacts.py docs/greenfield` reports 0 problems (path relative to this skill's directory; run it against the project's artifacts).

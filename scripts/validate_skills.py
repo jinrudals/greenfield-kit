@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
-ALLOWED_RE = re.compile(r"^(using-greenfield|greenfield-[a-z0-9]+)$")
+ALLOWED_RE = re.compile(r"^(using-greenfield|greenfield(-[a-z0-9]+)+)$")
 BLOCK_SCALARS = (">", "|", ">-", "|-", ">+", "|+")
 
 
@@ -61,7 +61,7 @@ def validate(skills_dir):
         elif name != d.name:
             errors.append((md, f"`name` {name!r} does not match directory {d.name!r}"))
         elif not ALLOWED_RE.match(name):
-            errors.append((md, f"`name` {name!r} is not allowed: use using-greenfield or greenfield-<word>"))
+            errors.append((md, f"`name` {name!r} is not allowed: use using-greenfield or greenfield-<words>"))
         if not fm.get("description"):
             errors.append((md, "frontmatter `description` is missing or empty"))
         for tpl in sorted((d / "templates").glob("*.md")) if (d / "templates").is_dir() else []:

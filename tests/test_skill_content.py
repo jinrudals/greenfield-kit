@@ -46,6 +46,15 @@ TEMPLATE_TARGETS = {
 }
 
 
+class CheckerPathTest(unittest.TestCase):
+    def test_checker_path_in_skills_resolves_from_skill_dir(self):
+        for d in sorted(p for p in SKILLS.iterdir() if p.is_dir()):
+            text = (d / "SKILL.md").read_text(encoding="utf-8")
+            with self.subTest(skill=d.name):
+                self.assertIn("../../scripts/check_artifacts.py", text)
+                self.assertTrue((d / "../../scripts/check_artifacts.py").resolve().is_file())
+
+
 class StageSkillsTest(unittest.TestCase):
     def test_stage_skill_sections(self):
         for name in STAGE_SKILLS:

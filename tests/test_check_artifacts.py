@@ -151,6 +151,43 @@ class CheckArtifactsTest(unittest.TestCase):
         self.write("todo/M1.md", doc(inputs=["roadmap"], body="- **T-M1-1** build; refs: R-M1\n"))
         self.assertTrue(any("T-M1-1" in e and "no valid ID" in e for e in self.errors()))
 
+    def test_item_without_refs(self):
+        self.valid_tree()
+        self.write("todo/M1.md", doc(inputs=["roadmap"], body="- **T-M1-1** [pending] build\n"))
+        self.assertTrue(any("T-M1-1" in e and "missing refs" in e for e in self.errors()))
+
+    def test_refs_and_deps_must_point_at_the_right_kind(self):
+        self.valid_tree()
+        self.write(
+            "todo/M1.md",
+            doc(inputs=["roadmap"], body=(
+                "- **T-M1-1** [pending] a; refs: V-1\n"
+                "- **T-M1-2** [pending] b; refs: R-M1-1; deps: R-M1-1\n"
+            )),
+        )
+        errors = self.errors()
+        self.assertTrue(any("T-M1-1" in e and "refs V-1" in e for e in errors), errors)
+        self.assertTrue(any("T-M1-2" in e and "deps R-M1-1" in e for e in errors), errors)
+
+    def test_dependency_cycle(self):
+        self.valid_tree()
+        self.write(
+            "todo/M1.md",
+            doc(inputs=["roadmap"], body=(
+                "- **T-M1-1** [pending] a; refs: R-M1-1; deps: T-M1-2\n"
+                "- **T-M1-2** [pending] b; refs: R-M1-1; deps: T-M1-1\n"
+            )),
+        )
+        self.assertTrue(any("dependency cycle" in e for e in self.errors()))
+
+    def test_live_todo_on_dropped_roadmap_item(self):
+        self.valid_tree()
+        self.write(
+            "roadmap.md",
+            doc(inputs=["vision"], body="- **R-M1-1** [dropped] flow; refs: V-1 (reason: no longer needed)\n"),
+        )
+        self.assertTrue(any("T-M1-1" in e and "dropped item R-M1-1" in e for e in self.errors()))
+
     def test_duplicate_adr_number(self):
         self.write("adr/ADR-003-cache.md", adr())
         self.write("adr/ADR-003-auth.md", adr())
