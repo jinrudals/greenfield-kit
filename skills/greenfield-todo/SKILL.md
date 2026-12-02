@@ -39,10 +39,14 @@ with status `pending | in_progress | done | dropped`. Plain Markdown only; no
 issue-tracker integration. Keep `status: draft` until explicit approval, then
 `status: approved`.
 
+Follow-up tasks from `greenfield-change` are appended to the current
+`todo/M<n>.md`: rework tasks get new IDs with `deps:` on the task they
+rework; tasks of a dropped roadmap item become `[dropped]` with a reason.
+
 ## Checklist
 
 - [ ] Every task has `refs:` to a roadmap item and a verifiable `done-when:`.
-- [ ] Dependencies reference existing task IDs and form no cycle.
+- [ ] Dependencies reference existing task IDs and form no cycle (checked by `check_artifacts.py`).
 - [ ] Only the current milestone is detailed.
 - [ ] Approval was explicit before `status: approved`.
-- [ ] `python scripts/check_artifacts.py docs/greenfield` reports 0 problems.
+- [ ] `python3 ../../scripts/check_artifacts.py docs/greenfield` reports 0 problems (path relative to this skill's directory; run it against the project's artifacts).
