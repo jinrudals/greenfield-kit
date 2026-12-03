@@ -27,6 +27,7 @@ class UsingGreenfieldTest(unittest.TestCase):
             "greenfield-todo",
             "greenfield-scaffold",
             "greenfield-harness",
+            "greenfield-loop",
             "greenfield-change",
         ):
             self.assertIn(name, text)
@@ -38,7 +39,7 @@ class UsingGreenfieldTest(unittest.TestCase):
                 self.assertNotIn(tool, text, f"{path} mentions {tool}")
 
 
-STAGE_SKILLS = ("greenfield-vision", "greenfield-roadmap", "greenfield-architecture", "greenfield-todo", "greenfield-scaffold", "greenfield-harness")
+STAGE_SKILLS = ("greenfield-vision", "greenfield-roadmap", "greenfield-architecture", "greenfield-todo", "greenfield-scaffold", "greenfield-harness", "greenfield-loop")
 TEMPLATE_TARGETS = {
     "greenfield-vision/templates/vision.md": "vision.md",
     "greenfield-roadmap/templates/roadmap.md": "roadmap.md",
@@ -47,6 +48,7 @@ TEMPLATE_TARGETS = {
     "greenfield-todo/templates/todo.md": "todo/M1.md",
     "greenfield-scaffold/templates/scaffold.md": "scaffold.md",
     "greenfield-harness/templates/harness.md": "harness.md",
+    "greenfield-loop/templates/loop.md": "loop.md",
 }
 
 
@@ -76,7 +78,7 @@ class StageSkillsTest(unittest.TestCase):
                 self.assertNotIn("one question at a time", text.lower())
 
     def test_stage_skill_requires_approved_inputs(self):
-        for name in ("greenfield-roadmap", "greenfield-architecture", "greenfield-todo", "greenfield-scaffold", "greenfield-harness"):
+        for name in ("greenfield-roadmap", "greenfield-architecture", "greenfield-todo", "greenfield-scaffold", "greenfield-harness", "greenfield-loop"):
             with self.subTest(skill=name):
                 self.assertIn("status: approved", skill_text(name))
 
