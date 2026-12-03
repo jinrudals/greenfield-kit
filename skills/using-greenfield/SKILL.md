@@ -7,8 +7,8 @@ description: >
   feature", "pivot"). Entry point of the greenfield-kit skill group: holds
   the shared interview rules and routes to greenfield-vision,
   greenfield-roadmap, greenfield-architecture, greenfield-todo,
-  greenfield-scaffold, greenfield-harness, greenfield-loop and
-  greenfield-change.
+  greenfield-scaffold, greenfield-harness, greenfield-loop,
+  greenfield-handoff and greenfield-change.
 ---
 
 # Using greenfield-kit
@@ -47,6 +47,7 @@ route:
 | Approved architecture, user wants the repo layout/toolchain, no approved `scaffold.md` | `greenfield-scaffold` |
 | Approved scaffold, user wants agent guardrails, no approved `harness.md` | `greenfield-harness` |
 | Approved harness and approved `todo/M<n>.md`, user wants an autonomous run, no approved `loop.md` | `greenfield-loop` |
+| Approved vision, roadmap, architecture and `todo/M<n>.md`, user wants to continue in superpowers or gstack | `greenfield-handoff` |
 | Documents exist and the user reports a changed goal, added/changed/removed scope or a pivot | `greenfield-change` |
 
 Each stage skill can also be started alone. A stage that needs an input
