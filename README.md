@@ -19,8 +19,49 @@ Design: [`docs/superpowers/specs/2026-11-11-greenfield-kit-design.md`](docs/supe
 
 ## Install
 
-Add this repository as a plugin marketplace in Claude Code or Copilot CLI and
-install `greenfield-kit` from it (the manifests live in `.claude-plugin/`).
+Claude Code:
+
+```
+/plugin marketplace add jinrudals/greenfield-kit
+/plugin install greenfield-kit@greenfield-kit-dev
+```
+
+Copilot CLI: add the same repository as a plugin marketplace, then install
+`greenfield-kit` from it (the manifests live in `.claude-plugin/`).
+
+## Usage
+
+Say what you want in your project; `using-greenfield` detects the stage from
+`docs/greenfield/` and routes to the right skill. Each skill interviews you one
+question at a time and never approves a document without your explicit OK.
+
+```
+you   > I want to build a CLI notes app.
+agent > (greenfield-vision) Who is the primary user?  1) developers 2) ...
+...   > approved -> docs/greenfield/vision.md
+you   > Now the roadmap.
+agent > (greenfield-roadmap) What is the smallest flow that proves the idea?
+...   > approved -> roadmap.md, then architecture.md + adr/, then todo/M1.md
+you   > Nobody asked for tags, drop them.
+agent > (greenfield-change) impact table: R-M1-3, T-M1-3 -> discard. Approve?
+```
+
+Produced layout:
+
+```
+docs/greenfield/
+  vision.md  roadmap.md  architecture.md
+  adr/ADR-<nnn>-<slug>.md
+  todo/M<n>.md
+```
+
+A complete walk-through (before and after a scope change) is in
+[`examples/cli-notes/`](examples/cli-notes/change-scenario.md). Validate your
+own artifacts with:
+
+```
+python3 skills/using-greenfield/scripts/check_artifacts.py docs/greenfield
+```
 
 ## Checks
 
