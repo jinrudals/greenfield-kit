@@ -16,6 +16,7 @@ Design: [`docs/superpowers/specs/2026-11-11-greenfield-kit-design.md`](docs/supe
 | `greenfield-architecture` | Vision + roadmap → ADRs (2-3 options each) and Mermaid C4 views. |
 | `greenfield-todo` | One milestone → tasks with IDs, dependencies and verifiable done-when. |
 | `greenfield-scaffold` | Approved architecture → repo layout, toolchain and the `setup`/`check`/`run` commands; then a minimal skeleton. |
+| `greenfield-harness` | Approved scaffold → AGENTS.md, enforced verification (CI, hooks, secret scan) and a list of project skills. |
 | `greenfield-change` | Mid-project goal/scope change → impact table (keep/rework/discard), then versioned updates with `[dropped]`/superseded markers. |
 
 ## Install
