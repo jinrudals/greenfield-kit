@@ -54,5 +54,14 @@ class ExamplesTest(unittest.TestCase):
         self.assertTrue(re.search(r"\|.*\|", text))
 
 
+class InvoiceApiExampleTest(unittest.TestCase):
+    TREE = ROOT / "examples" / "invoice-api"
+
+    def test_is_consistent_and_complete(self):
+        self.assertEqual(check_artifacts.check(self.TREE), [])
+        for rel in ("vision.md", "roadmap.md", "architecture.md", "adr/ADR-001-numbering.md", "todo/M1.md"):
+            self.assertTrue((self.TREE / rel).is_file(), rel)
+
+
 if __name__ == "__main__":
     unittest.main()

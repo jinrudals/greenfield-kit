@@ -91,6 +91,27 @@ class StageSkillsTest(unittest.TestCase):
             self.assertEqual(check_artifacts.check(Path(tmp)), [])
 
 
+class InterviewRulesTest(unittest.TestCase):
+    """Deterministic proxy for the manual checklist: gates must be written into every stage skill."""
+
+    def test_stage_skills_gate_on_explicit_approval(self):
+        for name in STAGE_SKILLS:
+            with self.subTest(skill=name):
+                self.assertIn("Approval was explicit before `status: approved`", skill_text(name))
+
+    def test_stage_skills_read_back_stated_and_assumed(self):
+        for name in STAGE_SKILLS:
+            text = skill_text(name).lower()
+            with self.subTest(skill=name):
+                self.assertIn("stated", text)
+                self.assertIn("assumed", text)
+
+    def test_shared_rules_forbid_silent_gap_filling_and_unapproved_advance(self):
+        text = skill_text("using-greenfield")
+        self.assertIn("Never fill a gap silently", text)
+        self.assertIn("explicit approval", text)
+
+
 class ChangeSkillTest(unittest.TestCase):
     def test_change_skill_has_gate_and_conventions(self):
         text = skill_text("greenfield-change")
