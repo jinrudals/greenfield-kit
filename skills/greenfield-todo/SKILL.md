@@ -39,6 +39,17 @@ with status `pending | in_progress | done | dropped`. Plain Markdown only; no
 issue-tracker integration. Keep `status: draft` until explicit approval, then
 `status: approved`.
 
+## Moving to the next milestone
+
+Start the next `todo/M<n+1>.md` only when every task in `todo/M<n>.md` is
+`done` or `dropped` and the milestone's exit criteria in `roadmap.md` are met
+(ask the user to confirm them; do not assume). Then re-read `roadmap.md` and
+`architecture.md` for changes since M<n> was planned, and run the interview
+above for the new milestone. Cross-milestone dependencies use `deps:` on the
+earlier milestone's task IDs. Unfinished tasks are never silently carried
+over: either mark them `[dropped]` with a reason or recreate them under a new
+ID with `refs:` to the original.
+
 Follow-up tasks from `greenfield-change` are appended to the current
 `todo/M<n>.md`: rework tasks get new IDs with `deps:` on the task they
 rework; tasks of a dropped roadmap item become `[dropped]` with a reason.
@@ -47,6 +58,6 @@ rework; tasks of a dropped roadmap item become `[dropped]` with a reason.
 
 - [ ] Every task has `refs:` to a roadmap item and a verifiable `done-when:`.
 - [ ] Dependencies reference existing task IDs and form no cycle (checked by `check_artifacts.py`).
-- [ ] Only the current milestone is detailed.
+- [ ] Only the current milestone is detailed; the previous one is fully `done`/`dropped` before the next starts.
 - [ ] Approval was explicit before `status: approved`.
 - [ ] `python3 ../using-greenfield/scripts/check_artifacts.py docs/greenfield` reports 0 problems (script path is relative to this skill's directory; run it against the project's artifacts).
